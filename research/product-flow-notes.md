@@ -1,5 +1,15 @@
 # 공개 관제 흐름 참고 메모
 
+## English
+
+Public workflow references only. SKT Enterprise AI CCTV describes event alerts, search and integration. CareVia describes activity logs and statistics. IntelliVIX Gen AMS describes selective monitoring, summaries and reports. The demo adopts event selection, playback and review. No ranking or internal architecture is inferred. SKT AI Box was excluded because an exact primary page was unavailable. Sources follow.
+
+## 日本語
+
+公開された操作の流れを記録します。SKT Enterprise AI CCTV は通知・検索・連携、CareVia は行動記録と統計、IntelliVIX Gen AMS は選択監視・要約・報告を紹介しています。デモにはイベント選択、再生、確認を取り入れました。性能順位や内部構造は推定しません。SKT AI Box は一致する一次情報を確認できず除外しました。出典は下記にあります。
+
+## 한국어
+
 제품 성능 비교나 내부 알고리즘 추정이 아니라, 공개 페이지에 명시된 사용자 흐름만 기록한다.
 
 - SKT Enterprise AI CCTV: 실시간 출입/이상 상황 알림, 중점 감시, 검색, 기존 시스템 연계와 다양한 CCTV/HW 지원을 공개적으로 설명한다. 참고한 UI 원칙은 `이벤트 → 해당 시점 재생 → 빠른 확인`이다. 출처: https://www.sktenterprise.com/product/detail/AI_SOL_015

@@ -1,5 +1,19 @@
 # 구매부터 첫 관측까지
 
+## English
+
+Start with [Browser AI](https://mosslandopendevs.github.io/mossland-edge-vision/browser.html) on a laptop. For 720p/30 input, check the C270 USB-A connector. Verify Tapo model and firmware support for RTSP before buying. Budget for storage, a 27 W supply and cooling for Pi 5. Jetson requires JetPack and storage. The current Python path uses CPU. Only Apple Silicon macOS with Python 3.12 and local MP4 was tested.
+
+Run the shared setup commands below. Allow camera access, open http://127.0.0.1:8765/ and stop with Ctrl+C. Replace 0 with a file or private RTSP stream. Keep credentials out of logs. For a headless board use `ssh -L 8765:127.0.0.1:8765 USER@BOARD`. Check wheel support and permissions if setup fails. Walk into the central rectangle and check the hip crossing event. Compare one and two channels via `/api/state`. Use recordings for falls. Synthetic review JSON needs separate event intervals and subject splits for training.
+
+## 日本語
+
+まずノート PC の内蔵カメラで試します。C270 は 720p/30 入力で USB-A が必要です。Tapo は機種とファームウェアの RTSP 対応を確認します。Pi 5 はストレージ、27 W 電源、冷却、Jetson は JetPack とストレージを用意します。Python 版は CPU 処理です。実測環境は Apple Silicon macOS、Python 3.12、ローカル MP4 です。
+
+下の共通コマンドを実行し、カメラを許可して http://127.0.0.1:8765/ を開きます。終了は Ctrl+C です。0 を動画や非公開 RTSP に変更できます。認証情報はログから削除します。画面のないボードでは `ssh -L 8765:127.0.0.1:8765 USER@BOARD` を使います。失敗時は wheel 対応と権限を確認します。中央の枠に歩いて入り、腰の通過イベントを確認します。`/api/state` で 1 系統と 2 系統を比較します。転倒は録画を使います。合成レビュー JSON を学習に使うには区間注釈と被験者分割が別途必要です。
+
+## 한국어
+
 [브라우저 체험](https://mosslandopendevs.github.io/mossland-edge-vision/)은 별도 장비 없이 실행됩니다. 직접 움직임을 측정하려면 먼저 노트북 내장 카메라를 사용하세요. 설치와 테스트는 컴퓨터 한 대에서 끝납니다.
 
 | 사용자 | 구매 후보 | 선택 기준 |

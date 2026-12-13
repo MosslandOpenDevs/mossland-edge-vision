@@ -1,5 +1,19 @@
 # 데이터 매니페스트 (초안, 2026-12-10 확인)
 
+## English
+
+CAUCAFall v5 (18 March 2025) covers 10 participants, five fall types and five daily actions at 23 FPS, 1080×960. Reserve it for subject-separated development. No CAUCAFall clips are bundled. GMDCSA-24 v2.0 (26 July 2024) covers four people in three homes and 160 H.264 files. Reconcile class counts against CSV and file hashes. Subject 1 was used for the pilot. Lock the rest until rules are frozen.
+
+Both records list CC BY 4.0. Only two GMDCSA excerpts are included with [credits and changes](../media/SOURCES.md). Review consent separately. Record URL, DOI, acquisition time, SHA-256, codec, size, FPS and counts. Pseudonymize subjects, separate media from derived poses, label synthetic scenes and keep weights outside the Apache-2.0 source distribution.
+
+## 日本語
+
+CAUCAFall v5（2025 年 3 月 18 日）は 10 人、転倒 5 種と日常動作 5 種、23 FPS、1080×960 です。被験者別に開発し、動画は同梱しません。GMDCSA-24 v2.0（2024 年 7 月 26 日）は 4 人、3 家庭、H.264 動画 160 件です。CSV とハッシュで分類数を照合します。被験者 1 は予備実験用で、残りは規則確定後の外部評価用です。
+
+両データは CC BY 4.0 です。[出典と変更](../media/SOURCES.md) を付けた GMDCSA の 2 抜粋のみを収録します。同意範囲は別途確認します。URL、DOI、取得時刻、SHA-256、形式、サイズ、FPS、件数を記録し、被験者を仮名化します。映像と関節データを分離し、合成表示を付け、重みを Apache-2.0 のコード配布から除外します。
+
+## 한국어
+
 ## CAUCAFall
 
 - 원본: https://data.mendeley.com/datasets/7w7fccy7ky/5
@@ -17,7 +31,7 @@
 - Zenodo 레코드 라이선스: CC BY 4.0. 논문도 CC BY 4.0.
 - 구성: 4명, 3개 가정 환경, 160 MP4, 30 fps H.264, 약 1.95 GB. 논문 본문의 요약 수치(낙상/ADL 81/79)와 일부 디렉터리 집계가 반대로 보고된 사례가 있어, 실제 내려받은 v2.0 파일 트리와 CSV를 해시 고정한 뒤 수량을 재검증한다.
 - 대상자 1은 파일럿에 사용했다. 나머지 대상자는 규칙 동결 이후 외부 평가에만 사용한다.
-- 공개 데모 배포 판단: 이번 프로토타입에는 번들하지 않음. 향후 선정 클립을 넣을 경우 Zenodo v2.0의 CC BY 4.0 귀속, 변경 표시, 원본 링크를 클립별로 제공한다.
+- 공개 데모 배포 판단: 대상자 1의 두 클립만 [출처와 변경 사항](../media/SOURCES.md)을 표시해 포함한다.
 
 ## 공개물의 라이선스 층 분리
 

@@ -1,5 +1,41 @@
 # Mossland Edge Vision
 
+[Browser AI](https://mosslandopendevs.github.io/mossland-edge-vision/browser.html) · [Replay](https://mosslandopendevs.github.io/mossland-edge-vision/) · [Hardware](docs/hardware.md) · [Licenses](media/SOURCES.md)
+
+![Chrome · ONNX Runtime Web](docs/images/browser.png)
+
+## English
+
+**Run a model without installing anything.** Open Browser AI over HTTPS. Choose vehicle, missing hard hat, flame or fall, then select **공개 영상으로 실행** for a public clip, **내 동영상 열기** for a file or **웹캠 연결** for camera access. Allow the camera only when prompted. **종료 및 화면 지우기** stops capture and clears the view. Changing models also stops capture.
+
+One model runs at a time. The browser downloads ONNX Runtime Web from jsDelivr and verifies the selected Hugging Face weights against [SHA-256](browser-models.json). Video stays in the tab. Processing FPS estimates throughput from inference and rendering time. Slow devices skip frames. Chrome tests used public clips, a local MP4 and a virtual camera. Physical webcams remain unverified.
+
+Boxes show model scores. The fall view uses YOLO11n Pose and a 1.5 s history of shoulder orientation and hip descent. Missing joints or multiple people can trigger abstention. Sitting, occlusion and camera angle can cause errors. Use recorded falls only. This research demo cannot provide emergency alerts.
+
+**Explore the evidence.** Replay displays precomputed detections or RTMPose joints. The counts below measure flagged samples. The synthetic warehouse lets you inspect events and export reviewed labels. Pose Replay compares frame and temporal rules on identical joints. Adjust FPS and occlusion, or load a constant-rate video followed by its matching JSON. JSON alone supports skeleton-only review.
+
+**Reproduce locally.** Follow the shared command blocks below for USB camera 0, multiple detectors, pose extraction and training, in that order. The edge server exposes the latest 200 events at `/api/state`. Split by subject before training. The [pilot](outputs/GMDCSA24-PILOT.md) covers one person and three clips. See the [protocol](research/validation-protocol.md) before interpreting results.
+
+## 日本語
+
+**インストール不要で試す**　HTTPS で Browser AI を開き、車両、ヘルメット未着用、炎、転倒から一つ選びます。「공개 영상으로 실행」で公開動画、「내 동영상 열기」で端末の動画、「웹캠 연결」でカメラを選択します。カメラは許可した場合のみ使います。「종료 및 화면 지우기」で撮影を停止して画面を消去します。モデル変更時も停止します。
+
+jsDelivr から ONNX Runtime Web を読み込み、Hugging Face の重みを [SHA-256](browser-models.json) で照合します。映像はタブ内で処理します。表示 FPS は推論と描画時間から求めた処理能力の目安です。遅い端末では一部のフレームを飛ばします。Chrome で公開動画、ローカル MP4、仮想カメラを確認しました。実機カメラは未検証です。
+
+枠の数値はモデルのスコアです。転倒は YOLO11n Pose と過去 1.5 秒の肩と腰の位置変化から推定します。関節が隠れたり複数人が映ったりすると判定を保留します。着座や遮蔽、撮影角度で誤判定が起こります。転倒には録画を使い、緊急警報には使用しないでください。
+
+**結果の確認**　Replay は事前計算した検出結果や RTMPose 関節を再生します。下表は検出されたサンプル数です。合成倉庫ではイベントを確認してラベルを出力できます。Pose Replay では同じ関節列で瞬間判定と時系列判定を比較します。FPS と遮蔽を変更するか、固定 FPS の動画と対応する JSON を順に読み込みます。JSON だけでも骨格を確認できます。
+
+**ローカルでの再現**　下の共通コマンドは USB カメラ 0、複数モデル、姿勢抽出、学習の順です。端末サーバーの `/api/state` は直近 200 件を返します。学習前に被験者別に分割します。[予備実験](outputs/GMDCSA24-PILOT.md) は 1 人の 3 動画に限られます。[評価手順](research/validation-protocol.md) も参照してください。
+
+## 한국어
+
+**설치 없이 직접 실행**　위 Browser AI에서 차량·안전모 미착용·불꽃·쓰러짐 중 하나를 선택하고 공개 영상, 내 동영상, 웹캠 중 하나를 엽니다. 웹캠은 권한 허용 후 작동합니다. 종료 버튼은 카메라를 끄고 화면을 지웁니다. 모델을 바꿔도 입력이 종료됩니다.
+
+HTTPS에서 jsDelivr의 ONNX Runtime Web을 불러오고 Hugging Face 가중치의 [SHA-256](browser-models.json)을 확인합니다. 영상은 탭 안에서 처리합니다. 처리 FPS는 추론과 그리기 시간으로 추정하며 느린 기기에서는 프레임을 건너뜁니다. Chrome에서 공개 영상·로컬 MP4·가상 카메라로 확인했고 실물 웹캠은 미검증입니다.
+
+쓰러짐은 YOLO11n Pose의 어깨·골반 변화와 과거 1.5초를 사용합니다. 박스 수치는 사람 검출 점수입니다. 다인·가림은 보류될 수 있고 앉기나 촬영 각도에 따라 오판할 수 있습니다. 낙상은 녹화본만 사용하고 긴급 경보용으로 사용하지 마세요.
+
 [웹 데모](https://mosslandopendevs.github.io/mossland-edge-vision/) · [포즈 리플레이](https://mosslandopendevs.github.io/mossland-edge-vision/pose.html) · [파일럿 데이터](outputs/gmdcsa24-pilot-results.jsonl)
 
 **설치 없이 영상 네 편을 재생**하고, 타임라인의 색상 구간을 눌러 감지 순간을 확인하세요. 분석 표시를 끄면 같은 프레임의 원본과 대조할 수 있습니다. 객체 검출에서는 최소 점수를 올려 남는 후보를 비교할 수 있습니다.
