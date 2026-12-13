@@ -21,5 +21,3 @@ for clip in sit masked; do
   jq -c '[.frames|to_entries[]|[.key/20, (.value[5:]|map(map(. *10000|round/10000)))]]' work/$clip-full.json > work/$clip.json
 done
 ```
-
-[Gen AMS](https://www.intellivix.ai/product/platform/gen-ams) · [VLM](https://www.intellivix.ai/product/platform/vlm) · [2026-12-04](https://www.newspim.com/news/view/20261204000922)

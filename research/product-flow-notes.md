@@ -2,12 +2,9 @@
 
 [English](product-flow-notes.md) · [한국어](product-flow-notes.ko.md) · [日本語](product-flow-notes.ja.md)
 
-Public workflow references only. SKT Enterprise AI CCTV describes event alerts, search and integration. CareVia describes activity logs and statistics. IntelliVIX Gen AMS describes selective monitoring, summaries and reports. The demo adopts event selection, playback and review. No ranking or internal architecture is inferred. SKT AI Box was excluded because an exact primary page was unavailable. Sources follow.
+1. Select a case and inspect the video before and after the first flag. With no flags, review the full clip for possible misses.
+2. Compare the 20 Hz timeline with the sampling controls. Amber indicates insufficient joint evidence. A missing flag does not establish absence of an event.
+3. Record a decision, the timestamp and the reason. Avoid personal data. Export all six cases before closing the tab.
+4. Separate missed events from abstentions during analysis. The review export is a human annotation, not a training set or an emergency alert.
 
-- <https://www.sktenterprise.com/product/detail/AI_SOL_015>
-- <https://news.sktelecom.com/206722>
-- <https://www.intellivix.ai/product/platform/gen-ams>
-
-## IntelliVIX · 2026-12-04
-
-The company describes VIX 2.0 and VIXA for Gen AMS, spanning detection, context, review and reporting. These are vendor statements. No performance comparison was performed. [Interview](https://www.newspim.com/news/view/20261204000922) · [Evidence review and sampling phase](review.md)
+[Sampling experiment](review.md)

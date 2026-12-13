@@ -2,12 +2,9 @@
 
 [English](product-flow-notes.md) · [한국어](product-flow-notes.ko.md) · [日本語](product-flow-notes.ja.md)
 
-公開された操作の流れを記録します。SKT Enterprise AI CCTV は通知・検索・連携、CareVia は行動記録と統計、IntelliVIX Gen AMS は選択監視・要約・報告を紹介しています。デモにはイベント選択、再生、確認を取り入れました。性能順位や内部構造は推定しません。SKT AI Box は一致する一次情報を確認できず除外しました。出典は下記にあります。
+1. 事例を選択し、最初の候補の前後を確認します。候補がない場合は映像全体で見逃しを確認します。
+2. 20 Hz のタイムラインと標本化条件を比較します。橙色は関節の根拠不足です。候補がなくても事象の不在は断定できません。
+3. 判断、時刻、根拠を記録します。個人情報を避け、タブを閉じる前に全 6 条件を出力します。
+4. 見逃しと保留を区別します。人が作成した記録を学習に使用するには別途検証が必要です。
 
-- <https://www.sktenterprise.com/product/detail/AI_SOL_015>
-- <https://news.sktelecom.com/206722>
-- <https://www.intellivix.ai/product/platform/gen-ams>
-
-## IntelliVIX · 2026-12-04
-
-同社は Gen AMS に VIX 2.0 と VIXA を適用し、検知、文脈分析、確認、報告を支援する方針を説明しています。企業発表に基づき、性能比較は行いません。 [Interview](https://www.newspim.com/news/view/20261204000922) · [イベント確認とサンプリング開始位置](review.ja.md)
+[標本化実験](review.ja.md)
