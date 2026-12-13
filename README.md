@@ -1,0 +1,103 @@
+# Mossland Edge Vision
+
+[웹 데모](https://mosslandopendevs.github.io/mossland-edge-vision/) · [포즈 리플레이](https://mosslandopendevs.github.io/mossland-edge-vision/pose.html) · [파일럿 데이터](outputs/gmdcsa24-pilot-results.jsonl)
+
+물류 현장의 이벤트를 찾아 해당 시점으로 이동하고, 라벨을 검토한 뒤 JSON으로 내보낼 수 있습니다. 화면 상단의 **포즈 분석**에서 로컬 영상 또는 관절 좌표를 열 수 있습니다.
+
+![합성 물류센터와 이벤트 검토 화면](docs/images/console.jpg)
+
+**데모 따라 하기**　이벤트 목록에서 00:15를 누르면 통로의 쓰러짐 장면이 멈춥니다. 전체 뷰와 구역별 뷰를 오가며 라벨을 수정하고 확정하세요. 검수 내용은 탭의 메모리에 유지됩니다. 장면과 알림은 합성이며 히트맵은 통로를 강조한 예시입니다.
+
+## 실제 카메라 연결
+
+[구매·설치·활용 가이드](docs/hardware.md)에서 노트북, USB 카메라, IP 카메라와 연구용 보드의 차이를 확인하세요.
+
+```sh
+git clone https://github.com/MosslandOpenDevs/mossland-edge-vision.git
+cd mossland-edge-vision
+uv run --python 3.12 --with rtmlib==0.0.16 --with onnxruntime==1.32.0 edge.py 0
+```
+
+로컬 브라우저에서 [장치 화면](http://127.0.0.1:8765/)을 열면 채널별 스켈레톤, 처리 FPS, 중앙 구역 진입과 몸통 수평 후보가 보입니다. `GET /api/state`는 최근 이벤트 200건과 현재 좌표를 메모리에서 제공합니다. 여러 인물의 조건을 채널별로 합산하고 상태가 켜질 때만 기록합니다. 연결한 카메라의 원본 프레임은 추론 프로세스에서 처리합니다. 자동 검출 범위는 사람과 자세입니다. 합성 데모의 안전모·차량·체류 알림은 시나리오 예시입니다.
+
+## Pose Replay
+
+로컬 영상에서 추출한 2D 관절 좌표를 재생하고, 현재 프레임 규칙과 과거 1.5초를 사용하는 규칙을 비교합니다. 기본 장면은 합성입니다.
+
+![Chrome에서 실행한 웹 데모. 합성 스켈레톤, 순간 판정과 시계열 판정, 동기화 타임라인](docs/images/web-demo.jpg)
+
+*Chrome에서 실행한 합성 포즈 화면입니다.*
+
+## v0.3 실제 영상 파일럿
+
+GMDCSA-24 v2.0의 한 대상자에서 낙상, 앉기, 물건 줍기 후 앉기 클립을 하나씩 비교했습니다. 가림이 없는 23 FPS 조건에서 순간 규칙은 두 일상동작 클립에서 총 16개 샘플을 낙상으로 표시했고, 시계열 규칙은 0개였습니다. 반면 영상 하단 20%를 가린 뒤 포즈를 다시 추출하자 시계열 규칙은 낙상 클립에서도 낙상을 표시하지 못했습니다.
+
+![23 FPS 파일럿의 낙상 표시 샘플 수. 낙상 클립에서 순간과 시계열은 가림 없음 79 대 11, RGB 가림 8 대 0](docs/images/pilot-results.svg)
+
+막대는 낙상으로 판정된 샘플 수입니다. 각 클립의 분모는 낙상 135, 앉기 146, 줍기 후 앉기 165입니다. 시계열 규칙의 첫 낙상 표시는 순간 규칙보다 약 0.39초 늦었으며, 정답 시작 시각은 이 비교에 사용하지 않았습니다. 이 파일럿의 범위는 탐색용 3개 클립이며 외부 검증, 학습형 모델 점수, 현장 성능은 별도 평가가 필요합니다. CAUCAFall v5 영상 다운로드는 원본 서버의 HTTP 403으로 진행하지 못했습니다.
+
+[파일럿 보고서와 원본 해시](outputs/GMDCSA24-PILOT.md) · [18개 조건별 집계](outputs/gmdcsa24-pilot-results.jsonl)
+
+## 파이프라인
+
+```mermaid
+flowchart TD
+    V["로컬 영상"] --> E["RTMPose-s · YOLOX-tiny · ONNX Runtime"]
+    V --> R["RGB 가림 조건"]
+    R --> E
+    E --> P["COCO-17 시간 순서 좌표"]
+    P --> S["FPS 샘플링 · 선택적 관절 가림"]
+    S --> F["순간 프레임 규칙"]
+    S --> T["인과적 1.5초 시계열 규칙"]
+    F --> B["웹 스켈레톤 · 동기화 타임라인 · 파일럿 집계"]
+    T --> B
+    P --> L["별도 학습 비교 · 프레임 MLP / Pose-TCN"]
+    M["Mossland 공개 MJCF"] --> D["MuJoCo 궤적 · 웹 물리 패널"]
+```
+
+포즈 추출은 로컬 Python에서 실행하고, 브라우저는 관절 좌표로 두 규칙을 계산합니다. 학습 비교와 큐브 낙하 시각화는 별도 경로입니다.
+
+## 웹 데모 실행
+
+```sh
+python3 -m http.server 4173 --bind 127.0.0.1
+```
+
+[로컬 데모](http://127.0.0.1:4173/)에서 시나리오, FPS 상한, 하단 관절 가림을 변경하고 두 타임라인을 탐색합니다. Mossland 패널에는 공개 MJCF를 로컬 MuJoCo로 다시 실행한 높이 곡선과 별도 3D 뷰 링크가 있습니다.
+
+## 로컬 포즈 추출
+
+```sh
+uv venv --python 3.12 work/pose-env
+uv pip install --python work/pose-env/bin/python rtmlib==0.0.16 onnxruntime==1.32.0
+work/pose-env/bin/python research/extract_pose.py /path/to/clip.mp4 work/clip-pose.json
+```
+
+첫 실행에서 rtmlib이 OpenMMLab 체크포인트를 내려받습니다. 영상은 로컬 OpenCV에서 읽습니다. 브라우저에서는 원본 영상을 먼저 고르고 같은 클립에서 생성한 포즈 JSON을 선택합니다. 포즈 JSON만 열 수도 있습니다. 현재 동기화는 고정 FPS를 전제로 하므로 가변 FPS 입력은 사전에 고정 FPS로 변환합니다. 단일 인물 경로이며 검출 인원이 0명 또는 2명 이상인 프레임은 보류로 남깁니다.
+
+## 학습 기준선 실행
+
+```sh
+uv pip install --python work/pose-env/bin/python torch==2.15.0
+work/pose-env/bin/python research/compare.py work/manifest.json --epochs 15
+```
+
+매니페스트는 JSON 배열이며 각 행은 예시와 같습니다. 대상자 키는 데이터셋 네임스페이스를 포함합니다. 이벤트 구간은 초 단위이며 라벨은 `fall`, `sit`, `kneel`, `pick`입니다. 구간 밖은 `other`로 학습하므로 미주석 구간을 그대로 넣지 않습니다.
+
+```json
+{"subject":"caucafall:s01","split":"train","pose":"clip-pose.json","events":[[1.3,2.8,"fall"]]}
+```
+
+`train`, `test`, `external` 간 대상자 중복을 검사합니다. 스크립트는 프레임 MLP와 인과적 Pose-TCN 각각에 대해 클래스별 이벤트 정밀도·재현율, 탐지 지연과 보류율을 JSONL로 출력합니다. 아래 실험 문서에 평가기 적용 범위와 후속 비교 조건을 기록했습니다.
+
+- [연구 실험과 실행 검증](research/experiment-v02.md)
+- [데이터 매니페스트](research/data-manifest.md)
+- [검증 프로토콜](research/validation-protocol.md)
+
+## 데이터와 출처
+
+프로젝트 코드는 [Apache-2.0](LICENSE)으로 제공합니다.
+
+- [CAUCAFall v5](https://data.mendeley.com/datasets/7w7fccy7ky/5)와 [GMDCSA-24 v2.0 보존 레코드](https://zenodo.org/records/12921216)는 CC BY 4.0입니다. 저장소에는 집계 결과만 포함합니다.
+- 포즈 추출은 [rtmlib](https://github.com/Tau-J/rtmlib)의 Apache-2.0 소스와 OpenMMLab 체크포인트를 사용합니다. 모델 가중치 파일은 저장소에 포함하지 않습니다.
+- 큐브 궤적은 Apache-2.0인 [Mossland Physical Simulation Lab의 공개 MJCF](https://github.com/MosslandOpenDevs/physical-sim-lab/tree/7b06b7e6299fa8fba2923570ee2009a50210858b)를 MuJoCo 4.1.0에서 다시 실행해 얻었습니다. 사람 낙상 파일럿과 별도로 시각화합니다.
