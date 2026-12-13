@@ -42,7 +42,7 @@ HTTPS에서 jsDelivr의 ONNX Runtime Web을 불러오고 Hugging Face 가중치�
 
 ![베를린 차량 감지 화면](docs/images/road.png)
 
-| 영상 | 실행 모델 | 양성 샘플 / 전체 |
+| Clip · 영상 · 動画 | Model · 실행 모델 · モデル | Positive / total · 양성 / 전체 · 陽性 / 全体 |
 |---|---|---:|
 | [안전모 미착용](https://mosslandopendevs.github.io/mossland-edge-vision/#ppe) | YOLO11n Construction PPE | 122 / 126 |
 | [불꽃](https://mosslandopendevs.github.io/mossland-edge-vision/#fire) | fire_detection ONNX | 140 / 160 |
@@ -92,6 +92,10 @@ uv run --python 3.12 --with rtmlib==0.0.16 --with onnxruntime==1.32.0 edge.py --
 
 ## v0.3 실제 영상 파일럿
 
+**Pilot results**　At 23 FPS, the frame rule flagged 16 samples across the two daily activities and the temporal rule flagged zero. On the fall clip they flagged 79 and 11 of 135 samples. Masking the bottom 20% of the video before pose extraction reduced the counts to 8 and 0. The first temporal flag lagged the frame rule by about 0.39 seconds. Ground-truth onset was unavailable. CAUCAFall v5 returned HTTP 403.
+
+**予備実験**　23 FPS で日常動作 2 件の転倒表示は瞬間判定で計 16 件、時系列判定で 0 件でした。転倒動画では 135 件中 79 件と 11 件で、下部 20% を遮蔽して姿勢を再抽出すると 8 件と 0 件になりました。時系列の初回表示は瞬間判定より約 0.39 秒遅れました。正解の開始時刻は不明です。CAUCAFall v5 は HTTP 403 で取得できませんでした。
+
 GMDCSA-24 v2.0의 한 대상자에서 낙상, 앉기, 물건 줍기 후 앉기 클립을 하나씩 비교했습니다. 가림이 없는 23 FPS 조건에서 순간 규칙은 두 일상동작 클립에서 총 16개 샘플을 낙상으로 표시했고, 시계열 규칙은 0개였습니다. 반면 영상 하단 20%를 가린 뒤 포즈를 다시 추출하자 시계열 규칙은 낙상 클립에서도 낙상을 표시하지 못했습니다.
 
 ![23 FPS 파일럿의 낙상 표시 샘플 수. 낙상 클립에서 순간과 시계열은 가림 없음 79 대 11, RGB 가림 8 대 0](docs/images/pilot-results.svg)
@@ -139,6 +143,10 @@ work/pose-env/bin/python research/extract_pose.py /path/to/clip.mp4 work/clip-po
 
 ## 학습 기준선 실행
 
+**Training**　Use a JSON array with dataset-qualified subject IDs. Mark fully annotated intervals in seconds with `fall`, `sit`, `kneel` or `pick`. Gaps become `other`. The script checks for shared subjects across train, test and external splits. It writes per-class event precision, recall, delay and abstention to JSONL and verifies two exported .pt2 models against PyTorch. Use the inputs function in research/compare.py for 10 Hz tensors shaped [1, 51, time]. Deployment still uses geometric rules.
+
+**学習**　データセット名を含む被験者 ID を JSON 配列に記録します。全区間を注釈し、秒単位で `fall`、`sit`、`kneel`、`pick` を指定します。区間外は `other` になります。学習・テスト・外部評価の被験者重複を検査し、クラス別のイベント適合率、再現率、遅延、保留率を JSONL に出力します。書き出した 2 個の .pt2 を PyTorch と照合します。10 Hz の [1, 51, 時間] 入力には research/compare.py の inputs を使います。実運用デモは関節の幾何規則を使用します。
+
 ```sh
 uv pip install --python work/pose-env/bin/python torch==2.15.0
 work/pose-env/bin/python research/compare.py work/manifest.json --epochs 15 --export-dir work/run-01
@@ -159,6 +167,10 @@ work/pose-env/bin/python research/compare.py work/manifest.json --epochs 15 --ex
 학습 결과는 새 폴더에 torch.export 모델 두 개(.pt2)로 저장하며, 다시 로드해 PyTorch 원본과 출력 일치를 검사합니다. 입력 형식은 10 Hz에서 [1, 51, 시간]이며 [전처리 코드](research/compare.py)의 inputs 함수를 사용합니다. 실시간 서비스는 관절 기하 규칙을 실행합니다. 학습 모델을 기기에 자동 반영하는 기능은 개발 범위에 남아 있습니다.
 
 ## 데이터와 출처
+
+**Licensing**　Apache-2.0 covers project code. CAUCAFall v5 and GMDCSA-24 v2.0 list CC BY 4.0. Refer to [individual media and model terms](media/SOURCES.md). Weights are downloaded separately.
+
+**ライセンス**　コードは Apache-2.0、CAUCAFall v5 と GMDCSA-24 v2.0 は CC BY 4.0 です。[映像とモデル別の条件](media/SOURCES.md) を確認してください。重みは別途取得します。
 
 프로젝트 코드는 [Apache-2.0](LICENSE)으로 제공합니다.
 
