@@ -4,6 +4,32 @@
 
 [Four-channel monitor](https://mosslandopendevs.github.io/mossland-edge-vision/wall.html) · [Browser AI](https://mosslandopendevs.github.io/mossland-edge-vision/browser.html) · [Replay](https://mosslandopendevs.github.io/mossland-edge-vision/) · [Hardware](docs/hardware.md) · [Licenses](media/SOURCES.md)
 
+## [Phase 5 · Field tracking](https://mosslandopendevs.github.io/mossland-edge-vision/field.html)
+
+[Station walkway](https://mosslandopendevs.github.io/mossland-edge-vision/field.html?clip=hall) · [Parking control](https://mosslandopendevs.github.io/mossland-edge-vision/field.html?clip=parking) · [Composite fall](https://mosslandopendevs.github.io/mossland-edge-vision/field.html?clip=paired) · [Run locally in your browser](https://mosslandopendevs.github.io/mossland-edge-vision/browser.html?model=multi)
+
+Use the shared menu to return home, go back or change themes. The synchronized videos use precomputed predictions. Live mode runs YOLO26n Pose and local tracking on a sample, webcam or file. Track numbers expire and may change after occlusion. The multi-model PPE experiment is replay only.
+
+![Phase 5 · Field tracking](docs/images/field-tracks.png)
+
+© Acabashi · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Building_construction_Moira_Close_Broadwater_Farm_Haringey_2025_19.webm) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) · [SOURCES](media/SOURCES.md)
+
+A uses YOLO11n Pose, simple IoU links for display and a single-person fall rule. B uses YOLO26n Pose with two-pass IoU association, separate posture histories and a body-relative drop with a wide-box check. Of 18 one-second links on five hand-picked paths, A retained 14 IDs across adjacent samples and B retained 18. This sparse diagnostic cannot establish tracking accuracy across the scene.
+
+The staged fall first triggered at 2.8 s in both runs. Only B triggered on the side-by-side composite of the same participant falling and picking up an object. Only A triggered during sitting. For PPE, B combines YOLO11n full frame and overlapping crops with YOLO26s full frame, checks the upper body and abstains on bare-head boxes under 20 px on the short side. Bare-head point matches went from 4/11 to 5/11 and helmet matches stayed 16/16. Small real hazards may be missed. These clips informed tuning. No independent test or production safety claim.
+
+<details>
+<summary>Reproduce · Node.js + uv + curl</summary>
+
+```sh
+uv run --python 3.12 --with opencv-python --with onnxruntime==1.32.0 python research/field.py
+node research/check-field.cjs
+```
+
+[ONNX SHA-256](browser-models.json) · [JSON](outputs/field.json) · [IoU](track.js)
+
+</details>
+
 ## [Phase 4 · Model comparison](https://mosslandopendevs.github.io/mossland-edge-vision/compare.html)
 
 [Distant pedestrians](https://mosslandopendevs.github.io/mossland-edge-vision/compare.html?clip=crossing) · [3×3](https://mosslandopendevs.github.io/mossland-edge-vision/compare.html?clip=crowd&tile=1) · [Vehicles](https://mosslandopendevs.github.io/mossland-edge-vision/compare.html?clip=berlin) · [PPE points](https://mosslandopendevs.github.io/mossland-edge-vision/compare.html?clip=site)
