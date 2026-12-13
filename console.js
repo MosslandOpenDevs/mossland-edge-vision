@@ -40,12 +40,23 @@ function worker(x,y,alert,down) {
   ctx.font='bold 18px monospace';
   ctx.fillText(alert?'REVIEW':'PERSON',px-30,py);
 }
+function positions(t){
+  return [[-5,1.9+Math.sin(t)*.35],[5,-2],[Math.sin(t*.45)*2,1.6]];
+}
+const dwell=new Map();
+for(let step=0;step<240;step++){
+  for(const [x,y] of positions(step/10)){
+    const key=[Math.floor(x),Math.floor(y)].join(',');
+    dwell.set(key,(dwell.get(key)??0)+1);
+  }
+}
 function draw(){
   ctx.clearRect(0,0,1440,800);
   for(let x=-8;x<8;x++)for(let y=-6;y<6;y++){
     const lane=Math.abs(y+.5)<1.5;
-    const hot=heat && Math.abs(y)<2;
-    plane([[x,y],[x+1,y],[x+1,y+1],[x,y+1]],hot?'#a95c43':lane?'#415a70':'#273d51','#324d62');
+    const ticks=heat && dwell.get([x,y].join(','));
+    const fill=ticks ? 'hsl('+(48-40*Math.sqrt(ticks/240))+' 78% 56%)' : lane?'#415a70':'#273d51';
+    plane([[x,y],[x+1,y],[x+1,y+1],[x,y+1]],fill,'#324d62');
   }
   for(const y of [-1,1])for(let x=-8;x<8;x+=2)box(x,y,1,.06,.02,orange);
   for(const y of [-5,3])for(const x of [-6,-3,1,4]){
@@ -60,9 +71,15 @@ function draw(){
   box(truck,-.8,2.3,1.3,.55,orange);
   box(truck+.1,-.75,1.35,1.2,.9,steel,.55);
   box(truck+1.5,-.75,.7,1.2,.6,orange,.55);
-  worker(-5,1.9+Math.sin(time)*.35,time<5,false);
-  worker(5,-2,time>9&&time<13,false);
-  worker(Math.sin(time*.45)*2,1.6,time>=6&&time<18,time>=15&&time<18);
+  const people=positions(time);
+  worker(...people[0],time<5,false);
+  worker(...people[1],time>9&&time<13,false);
+  worker(...people[2],time>=6&&time<18,time>=15&&time<18);
+  if(heat){
+    ctx.fillStyle='#ffe1b7';
+    ctx.font='bold 20px system-ui';
+    ctx.fillText('24초 누적 체류 · 노랑 짧음 / 빨강 김',32,766);
+  }
   ctx.font='bold 21px monospace';
   ctx.fillStyle='#9bc0d7';
   ctx.fillText('CAM 0'+camera+'   /   SYNTHETIC',32,44);

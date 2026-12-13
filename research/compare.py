@@ -122,7 +122,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("manifest", type=Path)
     parser.add_argument("--epochs", type=int, default=15)
+    parser.add_argument("--export-dir", type=Path, help="New directory for torch.export artifacts")
     args = parser.parse_args()
+    if args.epochs < 1:
+        parser.error("Use at least one training epoch")
     rows = json.loads(args.manifest.read_text())
     groups = {split: {row["subject"] for row in rows if row["split"] == split}
               for split in ("train", "test", "external")}
@@ -138,10 +141,21 @@ def main():
             parser.error("Duplicate pose file")
         seen.add(path)
         clips[row["split"]].append((json.loads(path.read_text()), row["events"]))
+    if args.export_dir:
+        args.export_dir.mkdir(parents=True, exist_ok=False)
     for temporal in (False, True):
         torch.manual_seed(42)
         model = PoseModel(temporal)
         train(model, clips["train"], args.epochs)
+        model.eval()
+        if args.export_dir:
+            example = torch.zeros(1, 51, 31)
+            shape = ({2: torch.export.Dim("time", min=2)},)
+            artifact = torch.export.export(model, (example,), dynamic_shapes=shape)
+            output = args.export_dir / ("pose_tcn.pt2" if temporal else "frame_mlp.pt2")
+            torch.export.save(artifact, output)
+            test = torch.randn(1, 51, 45)
+            torch.testing.assert_close(torch.export.load(output).module()(test), model(test))
         for split in ("test", "external"):
             if clips[split]:
                 for fps, mask in ((10, 0), (5, 0), (10, .2), (5, .2)):

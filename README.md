@@ -6,7 +6,7 @@
 
 ![합성 물류센터와 이벤트 검토 화면](docs/images/console.jpg)
 
-**데모 따라 하기**　이벤트 목록에서 00:15를 누르면 통로의 쓰러짐 장면이 멈춥니다. 전체 뷰와 구역별 뷰를 오가며 라벨을 수정하고 확정하세요. 검수 내용은 탭의 메모리에 유지됩니다. 장면과 알림은 합성이며 히트맵은 통로를 강조한 예시입니다.
+**데모 따라 하기**　이벤트 목록에서 00:15를 누르면 통로의 쓰러짐 장면이 멈춥니다. 전체 뷰와 구역별 뷰를 오가며 라벨을 수정하고 확정하세요. 검수 내용은 탭의 메모리에 유지됩니다. 장면과 알림은 합성이며 히트맵은 24초간의 작업자 위치를 0.1초마다 누적합니다.
 
 ## 실제 카메라 연결
 
@@ -79,7 +79,7 @@ work/pose-env/bin/python research/extract_pose.py /path/to/clip.mp4 work/clip-po
 
 ```sh
 uv pip install --python work/pose-env/bin/python torch==2.15.0
-work/pose-env/bin/python research/compare.py work/manifest.json --epochs 15
+work/pose-env/bin/python research/compare.py work/manifest.json --epochs 15 --export-dir work/run-01
 ```
 
 매니페스트는 JSON 배열이며 각 행은 예시와 같습니다. 대상자 키는 데이터셋 네임스페이스를 포함합니다. 이벤트 구간은 초 단위이며 라벨은 `fall`, `sit`, `kneel`, `pick`입니다. 구간 밖은 `other`로 학습하므로 미주석 구간을 그대로 넣지 않습니다.
@@ -93,6 +93,8 @@ work/pose-env/bin/python research/compare.py work/manifest.json --epochs 15
 - [연구 실험과 실행 검증](research/experiment-v02.md)
 - [데이터 매니페스트](research/data-manifest.md)
 - [검증 프로토콜](research/validation-protocol.md)
+
+학습 결과는 새 폴더에 torch.export 모델 두 개(.pt2)로 저장하며, 다시 로드해 PyTorch 원본과 출력 일치를 검사합니다. 입력 형식은 10 Hz에서 [1, 51, 시간]이며 [전처리 코드](research/compare.py)의 inputs 함수를 사용합니다. 실시간 서비스는 관절 기하 규칙을 실행합니다. 학습 모델을 기기에 자동 반영하는 기능은 개발 범위에 남아 있습니다.
 
 ## 데이터와 출처
 
