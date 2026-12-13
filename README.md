@@ -2,7 +2,26 @@
 
 [웹 데모](https://mosslandopendevs.github.io/mossland-edge-vision/) · [포즈 리플레이](https://mosslandopendevs.github.io/mossland-edge-vision/pose.html) · [파일럿 데이터](outputs/gmdcsa24-pilot-results.jsonl)
 
-물류 현장의 이벤트를 찾아 해당 시점으로 이동하고, 라벨을 검토한 뒤 JSON으로 내보낼 수 있습니다. 화면 상단의 **포즈 분석**에서 로컬 영상 또는 관절 좌표를 열 수 있습니다.
+**설치 없이 영상 네 편을 재생**하고, 타임라인의 색상 구간을 눌러 감지 순간을 확인하세요. 분석 표시를 끄면 같은 프레임의 원본과 대조할 수 있습니다. 객체 검출에서는 최소 점수를 올려 남는 후보를 비교할 수 있습니다.
+
+![베를린 차량 감지 화면](docs/images/road.png)
+
+| 영상 | 실행 모델 | 양성 샘플 / 전체 |
+|---|---|---:|
+| [안전모 미착용](https://mosslandopendevs.github.io/mossland-edge-vision/#ppe) | YOLO11n Construction PPE | 122 / 126 |
+| [불꽃](https://mosslandopendevs.github.io/mossland-edge-vision/#fire) | fire_detection ONNX | 140 / 160 |
+| [차량](https://mosslandopendevs.github.io/mossland-edge-vision/#berlin) | YOLO11n COCO | 152 / 160 |
+| [쓰러짐](https://mosslandopendevs.github.io/mossland-edge-vision/#fall) | RTMPose-s + 과거 1.5초 규칙 | 12 / 117 |
+
+영상당 20 FPS로 추론했습니다. 표는 기본 점수 0.35에서 후보가 한 개 이상 표시된 프레임 수입니다. 정확도와 재현율은 측정하지 않았습니다. 웹은 저장된 박스와 포즈를 재생하며 쓰러짐 규칙은 브라우저에서 실행합니다. [영상 저작자, 라이선스와 재현 명령](media/SOURCES.md)
+
+![통제된 불꽃의 검출 예시](docs/images/flame.png)
+
+**관측 한계**　안전모 예제는 실내 일상 영상에서 맨머리를 찾습니다. 안전모 의무 구역 판단은 포함하지 않습니다. 불꽃 영상은 통제된 불이며, 네 파일에 모든 모델을 적용하면 도로와 실내에서도 불꽃 오탐이 발생했습니다. 실험용 결과를 단독 경보로 사용하지 마세요.
+
+## 합성 물류 시뮬레이션
+
+[물류센터 열기](https://mosslandopendevs.github.io/mossland-edge-vision/simulation.html)에서 이벤트를 찾아 해당 시점으로 이동하고 라벨을 검토한 뒤 JSON으로 내보낼 수 있습니다.
 
 ![합성 물류센터와 이벤트 검토 화면](docs/images/console.jpg)
 
@@ -18,7 +37,14 @@ cd mossland-edge-vision
 uv run --python 3.12 --with rtmlib==0.0.16 --with onnxruntime==1.32.0 edge.py 0
 ```
 
-로컬 브라우저에서 [장치 화면](http://127.0.0.1:8765/)을 열면 채널별 스켈레톤, 처리 FPS, 중앙 구역 진입과 몸통 수평 후보가 보입니다. `GET /api/state`는 최근 이벤트 200건과 현재 좌표를 메모리에서 제공합니다. 여러 인물의 조건을 채널별로 합산하고 상태가 켜질 때만 기록합니다. 연결한 카메라의 원본 프레임은 추론 프로세스에서 처리합니다. 자동 검출 범위는 사람과 자세입니다. 합성 데모의 안전모·차량·체류 알림은 시나리오 예시입니다.
+로컬 [장치 화면](http://127.0.0.1:8765/)에서 채널별 스켈레톤과 처리 FPS를 확인합니다. 기본 모드는 포즈 추정과 단일 인물의 쓰러짐 후보를 지원합니다. 세 객체 검출기를 함께 켜려면 아래 명령을 사용하세요. 기존 서버는 Ctrl+C로 종료하고, 파일 대신 0을 지정하면 USB 카메라가 연결됩니다.
+
+```sh
+uv run --python 3.12 research/models.py
+uv run --python 3.12 --with rtmlib==0.0.16 --with onnxruntime==1.32.0 edge.py --models work/models media/fire.mp4
+```
+
+`GET /api/state`는 최근 200개 이벤트 및 현재 박스와 좌표를 제공합니다. 로컬 다중 모델 모드는 채널별로 모든 모델을 실행해 처리 속도가 낮아질 수 있습니다. 로컬 낙상 규칙은 가변 처리 간격을 고려해 0.36초 관찰창을 사용합니다.
 
 ## Pose Replay
 
@@ -100,6 +126,6 @@ work/pose-env/bin/python research/compare.py work/manifest.json --epochs 15 --ex
 
 프로젝트 코드는 [Apache-2.0](LICENSE)으로 제공합니다.
 
-- [CAUCAFall v5](https://data.mendeley.com/datasets/7w7fccy7ky/5)와 [GMDCSA-24 v2.0 보존 레코드](https://zenodo.org/records/12921216)는 CC BY 4.0입니다. 저장소에는 집계 결과만 포함합니다.
+- [CAUCAFall v5](https://data.mendeley.com/datasets/7w7fccy7ky/5)와 [GMDCSA-24 v2.0 보존 레코드](https://zenodo.org/records/12921216)는 CC BY 4.0입니다. 공개 데모의 클립 및 파생 자료에는 [원본별 이용 조건](media/SOURCES.md)이 적용됩니다.
 - 포즈 추출은 [rtmlib](https://github.com/Tau-J/rtmlib)의 Apache-2.0 소스와 OpenMMLab 체크포인트를 사용합니다. 모델 가중치 파일은 저장소에 포함하지 않습니다.
 - 큐브 궤적은 Apache-2.0인 [Mossland Physical Simulation Lab의 공개 MJCF](https://github.com/MosslandOpenDevs/physical-sim-lab/tree/7b06b7e6299fa8fba2923570ee2009a50210858b)를 MuJoCo 4.1.0에서 다시 실행해 얻었습니다. 사람 낙상 파일럿과 별도로 시각화합니다.
