@@ -1,10 +1,16 @@
 # Mossland Edge Vision
 
+[English](README.md) · [한국어](README.ko.md) · [日本語](README.ja.md)
+
 [Browser AI](https://mosslandopendevs.github.io/mossland-edge-vision/browser.html) · [Replay](https://mosslandopendevs.github.io/mossland-edge-vision/) · [Hardware](docs/hardware.md) · [Licenses](media/SOURCES.md)
 
-![Chrome · ONNX Runtime Web](docs/images/browser.png)
+[Evidence review](https://mosslandopendevs.github.io/mossland-edge-vision/review.html) · [FPS study](research/review.md)
 
-## English
+Search six cases, jump to a candidate and export your review. Green indicates a candidate, amber indicates insufficient joint confidence. Search uses keywords and reports use templates. No VLM runs here.
+
+![Evidence review](docs/images/review.png)
+
+![ONNX Runtime Web](docs/images/browser.png)
 
 **Run a model without installing anything.** Open Browser AI over HTTPS. Choose vehicle, missing hard hat, flame or fall, then select **공개 영상으로 실행** for a public clip, **내 동영상 열기** for a file or **웹캠 연결** for camera access. Allow the camera only when prompted. **종료 및 화면 지우기** stops capture and clears the view. Changing models also stops capture.
 
@@ -16,56 +22,43 @@ Boxes show model scores. The fall view uses YOLO11n Pose and a 1.5 s history of 
 
 **Reproduce locally.** Follow the shared command blocks below for USB camera 0, multiple detectors, pose extraction and training, in that order. The edge server exposes the latest 200 events at `/api/state`. Split by subject before training. The [pilot](outputs/GMDCSA24-PILOT.md) covers one person and three clips. See the [protocol](research/validation-protocol.md) before interpreting results.
 
-## 日本語
+[PPE](https://mosslandopendevs.github.io/mossland-edge-vision/#ppe) · [Fire](https://mosslandopendevs.github.io/mossland-edge-vision/#fire) · [Traffic](https://mosslandopendevs.github.io/mossland-edge-vision/#berlin) · [Pose](https://mosslandopendevs.github.io/mossland-edge-vision/#fall) · [Simulation](https://mosslandopendevs.github.io/mossland-edge-vision/simulation.html) · [Pose Replay](https://mosslandopendevs.github.io/mossland-edge-vision/pose.html)
 
-**インストール不要で試す**　HTTPS で Browser AI を開き、車両、ヘルメット未着用、炎、転倒から一つ選びます。「공개 영상으로 실행」で公開動画、「내 동영상 열기」で端末の動画、「웹캠 연결」でカメラを選択します。カメラは許可した場合のみ使います。「종료 및 화면 지우기」で撮影を停止して画面を消去します。モデル変更時も停止します。
+Positive samples at 20 Hz
 
-jsDelivr から ONNX Runtime Web を読み込み、Hugging Face の重みを [SHA-256](browser-models.json) で照合します。映像はタブ内で処理します。表示 FPS は推論と描画時間から求めた処理能力の目安です。遅い端末では一部のフレームを飛ばします。Chrome で公開動画、ローカル MP4、仮想カメラを確認しました。実機カメラは未検証です。
+| Clip | Model | + / N |
+|---|---|---|
+| PPE | YOLO11n | 122 / 126 |
+| Fire | ONNX | 140 / 160 |
+| Berlin | COCO | 152 / 160 |
+| Fall | RTMPose-s | 12 / 117 |
 
-枠の数値はモデルのスコアです。転倒は YOLO11n Pose と過去 1.5 秒の肩と腰の位置変化から推定します。関節が隠れたり複数人が映ったりすると判定を保留します。着座や遮蔽、撮影角度で誤判定が起こります。転倒には録画を使い、緊急警報には使用しないでください。
+![Berlin](docs/images/road.png)
 
-**結果の確認**　Replay は事前計算した検出結果や RTMPose 関節を再生します。下表は検出されたサンプル数です。合成倉庫ではイベントを確認してラベルを出力できます。Pose Replay では同じ関節列で瞬間判定と時系列判定を比較します。FPS と遮蔽を変更するか、固定 FPS の動画と対応する JSON を順に読み込みます。JSON だけでも骨格を確認できます。
+![Fire](docs/images/flame.png)
 
-**ローカルでの再現**　下の共通コマンドは USB カメラ 0、複数モデル、姿勢抽出、学習の順です。端末サーバーの `/api/state` は直近 200 件を返します。学習前に被験者別に分割します。[予備実験](outputs/GMDCSA24-PILOT.md) は 1 人の 3 動画に限られます。[評価手順](research/validation-protocol.md) も参照してください。
+![Simulation](docs/images/console.jpg)
 
-## 한국어
+![Pose Replay](docs/images/web-demo.jpg)
 
-**설치 없이 직접 실행**　위 Browser AI에서 차량·안전모 미착용·불꽃·쓰러짐 중 하나를 선택하고 공개 영상, 내 동영상, 웹캠 중 하나를 엽니다. 웹캠은 권한 허용 후 작동합니다. 종료 버튼은 카메라를 끄고 화면을 지웁니다. 모델을 바꿔도 입력이 종료됩니다.
+## v0.3
 
-HTTPS에서 jsDelivr의 ONNX Runtime Web을 불러오고 Hugging Face 가중치의 [SHA-256](browser-models.json)을 확인합니다. 영상은 탭 안에서 처리합니다. 처리 FPS는 추론과 그리기 시간으로 추정하며 느린 기기에서는 프레임을 건너뜁니다. Chrome에서 공개 영상·로컬 MP4·가상 카메라로 확인했고 실물 웹캠은 미검증입니다.
+**Pilot results**　At 23 FPS, the frame rule flagged 16 samples across the two daily activities and the temporal rule flagged zero. On the fall clip they flagged 79 and 11 of 135 samples. Masking the bottom 20% of the video before pose extraction reduced the counts to 8 and 0. The first temporal flag lagged the frame rule by about 0.39 seconds. Ground-truth onset was unavailable. CAUCAFall v5 returned HTTP 403.
 
-쓰러짐은 YOLO11n Pose의 어깨·골반 변화와 과거 1.5초를 사용합니다. 박스 수치는 사람 검출 점수입니다. 다인·가림은 보류될 수 있고 앉기나 촬영 각도에 따라 오판할 수 있습니다. 낙상은 녹화본만 사용하고 긴급 경보용으로 사용하지 마세요.
+![23 FPS](docs/images/pilot-results.svg)
 
-[웹 데모](https://mosslandopendevs.github.io/mossland-edge-vision/) · [포즈 리플레이](https://mosslandopendevs.github.io/mossland-edge-vision/pose.html) · [파일럿 데이터](outputs/gmdcsa24-pilot-results.jsonl)
+```mermaid
+flowchart LR
+  Video --> RTMPose --> COCO17 --> FPS
+  FPS --> Frame --> Replay
+  FPS --> Temporal --> Replay
+  COCO17 --> MLP
+  COCO17 --> PoseTCN
+```
 
-**설치 없이 영상 네 편을 재생**하고, 타임라인의 색상 구간을 눌러 감지 순간을 확인하세요. 분석 표시를 끄면 같은 프레임의 원본과 대조할 수 있습니다. 객체 검출에서는 최소 점수를 올려 남는 후보를 비교할 수 있습니다.
+## Local setup with Git and uv
 
-![베를린 차량 감지 화면](docs/images/road.png)
-
-| Clip · 영상 · 動画 | Model · 실행 모델 · モデル | Positive / total · 양성 / 전체 · 陽性 / 全体 |
-|---|---|---:|
-| [안전모 미착용](https://mosslandopendevs.github.io/mossland-edge-vision/#ppe) | YOLO11n Construction PPE | 122 / 126 |
-| [불꽃](https://mosslandopendevs.github.io/mossland-edge-vision/#fire) | fire_detection ONNX | 140 / 160 |
-| [차량](https://mosslandopendevs.github.io/mossland-edge-vision/#berlin) | YOLO11n COCO | 152 / 160 |
-| [쓰러짐](https://mosslandopendevs.github.io/mossland-edge-vision/#fall) | RTMPose-s + 과거 1.5초 규칙 | 12 / 117 |
-
-영상당 20 FPS로 추론했습니다. 표는 기본 점수 0.35에서 후보가 한 개 이상 표시된 프레임 수입니다. 정확도와 재현율은 측정하지 않았습니다. 웹은 저장된 박스와 포즈를 재생하며 쓰러짐 규칙은 브라우저에서 실행합니다. [영상 저작자, 라이선스와 재현 명령](media/SOURCES.md)
-
-![통제된 불꽃의 검출 예시](docs/images/flame.png)
-
-**관측 한계**　안전모 예제는 실내 일상 영상에서 맨머리를 찾습니다. 안전모 의무 구역 판단은 포함하지 않습니다. 불꽃 영상은 통제된 불이며, 네 파일에 모든 모델을 적용하면 도로와 실내에서도 불꽃 오탐이 발생했습니다. 실험용 결과를 단독 경보로 사용하지 마세요.
-
-## 합성 물류 시뮬레이션
-
-[물류센터 열기](https://mosslandopendevs.github.io/mossland-edge-vision/simulation.html)에서 이벤트를 찾아 해당 시점으로 이동하고 라벨을 검토한 뒤 JSON으로 내보낼 수 있습니다.
-
-![합성 물류센터와 이벤트 검토 화면](docs/images/console.jpg)
-
-**데모 따라 하기**　이벤트 목록에서 00:15를 누르면 통로의 쓰러짐 장면이 멈춥니다. 전체 뷰와 구역별 뷰를 오가며 라벨을 수정하고 확정하세요. 검수 내용은 탭의 메모리에 유지됩니다. 장면과 알림은 합성이며 히트맵은 24초간의 작업자 위치를 0.1초마다 누적합니다.
-
-## 실제 카메라 연결
-
-[구매·설치·활용 가이드](docs/hardware.md)에서 노트북, USB 카메라, IP 카메라와 연구용 보드의 차이를 확인하세요.
+### USB
 
 ```sh
 git clone https://github.com/MosslandOpenDevs/mossland-edge-vision.git
@@ -73,65 +66,20 @@ cd mossland-edge-vision
 uv run --python 3.12 --with rtmlib==0.0.16 --with onnxruntime==1.32.0 edge.py 0
 ```
 
-로컬 [장치 화면](http://127.0.0.1:8765/)에서 채널별 스켈레톤과 처리 FPS를 확인합니다. 기본 모드는 포즈 추정과 단일 인물의 쓰러짐 후보를 지원합니다. 세 객체 검출기를 함께 켜려면 아래 명령을 사용하세요. 기존 서버는 Ctrl+C로 종료하고, 파일 대신 0을 지정하면 USB 카메라가 연결됩니다.
+### Multi-model
 
 ```sh
 uv run --python 3.12 research/models.py
 uv run --python 3.12 --with rtmlib==0.0.16 --with onnxruntime==1.32.0 edge.py --models work/models media/fire.mp4
 ```
 
-`GET /api/state`는 최근 200개 이벤트 및 현재 박스와 좌표를 제공합니다. 로컬 다중 모델 모드는 채널별로 모든 모델을 실행해 처리 속도가 낮아질 수 있습니다. 로컬 낙상 규칙은 가변 처리 간격을 고려해 0.36초 관찰창을 사용합니다.
-
-## Pose Replay
-
-로컬 영상에서 추출한 2D 관절 좌표를 재생하고, 현재 프레임 규칙과 과거 1.5초를 사용하는 규칙을 비교합니다. 기본 장면은 합성입니다.
-
-![Chrome에서 실행한 웹 데모. 합성 스켈레톤, 순간 판정과 시계열 판정, 동기화 타임라인](docs/images/web-demo.jpg)
-
-*Chrome에서 실행한 합성 포즈 화면입니다.*
-
-## v0.3 실제 영상 파일럿
-
-**Pilot results**　At 23 FPS, the frame rule flagged 16 samples across the two daily activities and the temporal rule flagged zero. On the fall clip they flagged 79 and 11 of 135 samples. Masking the bottom 20% of the video before pose extraction reduced the counts to 8 and 0. The first temporal flag lagged the frame rule by about 0.39 seconds. Ground-truth onset was unavailable. CAUCAFall v5 returned HTTP 403.
-
-**予備実験**　23 FPS で日常動作 2 件の転倒表示は瞬間判定で計 16 件、時系列判定で 0 件でした。転倒動画では 135 件中 79 件と 11 件で、下部 20% を遮蔽して姿勢を再抽出すると 8 件と 0 件になりました。時系列の初回表示は瞬間判定より約 0.39 秒遅れました。正解の開始時刻は不明です。CAUCAFall v5 は HTTP 403 で取得できませんでした。
-
-GMDCSA-24 v2.0의 한 대상자에서 낙상, 앉기, 물건 줍기 후 앉기 클립을 하나씩 비교했습니다. 가림이 없는 23 FPS 조건에서 순간 규칙은 두 일상동작 클립에서 총 16개 샘플을 낙상으로 표시했고, 시계열 규칙은 0개였습니다. 반면 영상 하단 20%를 가린 뒤 포즈를 다시 추출하자 시계열 규칙은 낙상 클립에서도 낙상을 표시하지 못했습니다.
-
-![23 FPS 파일럿의 낙상 표시 샘플 수. 낙상 클립에서 순간과 시계열은 가림 없음 79 대 11, RGB 가림 8 대 0](docs/images/pilot-results.svg)
-
-막대는 낙상으로 판정된 샘플 수입니다. 각 클립의 분모는 낙상 135, 앉기 146, 줍기 후 앉기 165입니다. 시계열 규칙의 첫 낙상 표시는 순간 규칙보다 약 0.39초 늦었으며, 정답 시작 시각은 이 비교에 사용하지 않았습니다. 이 파일럿의 범위는 탐색용 3개 클립이며 외부 검증, 학습형 모델 점수, 현장 성능은 별도 평가가 필요합니다. CAUCAFall v5 영상 다운로드는 원본 서버의 HTTP 403으로 진행하지 못했습니다.
-
-[파일럿 보고서와 원본 해시](outputs/GMDCSA24-PILOT.md) · [18개 조건별 집계](outputs/gmdcsa24-pilot-results.jsonl)
-
-## 파이프라인
-
-```mermaid
-flowchart TD
-    V["로컬 영상"] --> E["RTMPose-s · YOLOX-tiny · ONNX Runtime"]
-    V --> R["RGB 가림 조건"]
-    R --> E
-    E --> P["COCO-17 시간 순서 좌표"]
-    P --> S["FPS 샘플링 · 선택적 관절 가림"]
-    S --> F["순간 프레임 규칙"]
-    S --> T["인과적 1.5초 시계열 규칙"]
-    F --> B["웹 스켈레톤 · 동기화 타임라인 · 파일럿 집계"]
-    T --> B
-    P --> L["별도 학습 비교 · 프레임 MLP / Pose-TCN"]
-    M["Mossland 공개 MJCF"] --> D["MuJoCo 궤적 · 웹 물리 패널"]
-```
-
-포즈 추출은 로컬 Python에서 실행하고, 브라우저는 관절 좌표로 두 규칙을 계산합니다. 학습 비교와 큐브 낙하 시각화는 별도 경로입니다.
-
-## 웹 데모 실행
+### Web
 
 ```sh
 python3 -m http.server 4173 --bind 127.0.0.1
 ```
 
-[로컬 데모](http://127.0.0.1:4173/)에서 시나리오, FPS 상한, 하단 관절 가림을 변경하고 두 타임라인을 탐색합니다. Mossland 패널에는 공개 MJCF를 로컬 MuJoCo로 다시 실행한 높이 곡선과 별도 3D 뷰 링크가 있습니다.
-
-## 로컬 포즈 추출
+### Pose extraction
 
 ```sh
 uv venv --python 3.12 work/pose-env
@@ -139,41 +87,29 @@ uv pip install --python work/pose-env/bin/python rtmlib==0.0.16 onnxruntime==1.3
 work/pose-env/bin/python research/extract_pose.py /path/to/clip.mp4 work/clip-pose.json
 ```
 
-첫 실행에서 rtmlib이 OpenMMLab 체크포인트를 내려받습니다. 영상은 로컬 OpenCV에서 읽습니다. 브라우저에서는 원본 영상을 먼저 고르고 같은 클립에서 생성한 포즈 JSON을 선택합니다. 포즈 JSON만 열 수도 있습니다. 현재 동기화는 고정 FPS를 전제로 하므로 가변 FPS 입력은 사전에 고정 FPS로 변환합니다. 단일 인물 경로이며 검출 인원이 0명 또는 2명 이상인 프레임은 보류로 남깁니다.
-
-## 학습 기준선 실행
+### Training
 
 **Training**　Use a JSON array with dataset-qualified subject IDs. Mark fully annotated intervals in seconds with `fall`, `sit`, `kneel` or `pick`. Gaps become `other`. The script checks for shared subjects across train, test and external splits. It writes per-class event precision, recall, delay and abstention to JSONL and verifies two exported .pt2 models against PyTorch. Use the inputs function in research/compare.py for 10 Hz tensors shaped [1, 51, time]. Deployment still uses geometric rules.
-
-**学習**　データセット名を含む被験者 ID を JSON 配列に記録します。全区間を注釈し、秒単位で `fall`、`sit`、`kneel`、`pick` を指定します。区間外は `other` になります。学習・テスト・外部評価の被験者重複を検査し、クラス別のイベント適合率、再現率、遅延、保留率を JSONL に出力します。書き出した 2 個の .pt2 を PyTorch と照合します。10 Hz の [1, 51, 時間] 入力には research/compare.py の inputs を使います。実運用デモは関節の幾何規則を使用します。
 
 ```sh
 uv pip install --python work/pose-env/bin/python torch==2.15.0
 work/pose-env/bin/python research/compare.py work/manifest.json --epochs 15 --export-dir work/run-01
 ```
 
-매니페스트는 JSON 배열이며 각 행은 예시와 같습니다. 대상자 키는 데이터셋 네임스페이스를 포함합니다. 이벤트 구간은 초 단위이며 라벨은 `fall`, `sit`, `kneel`, `pick`입니다. 구간 밖은 `other`로 학습하므로 미주석 구간을 그대로 넣지 않습니다.
+### Manifest
 
 ```json
 {"subject":"caucafall:s01","split":"train","pose":"clip-pose.json","events":[[1.3,2.8,"fall"]]}
 ```
 
-`train`, `test`, `external` 간 대상자 중복을 검사합니다. 스크립트는 프레임 MLP와 인과적 Pose-TCN 각각에 대해 클래스별 이벤트 정밀도·재현율, 탐지 지연과 보류율을 JSONL로 출력합니다. 아래 실험 문서에 평가기 적용 범위와 후속 비교 조건을 기록했습니다.
-
-- [연구 실험과 실행 검증](research/experiment-v02.md)
-- [데이터 매니페스트](research/data-manifest.md)
-- [검증 프로토콜](research/validation-protocol.md)
-
-학습 결과는 새 폴더에 torch.export 모델 두 개(.pt2)로 저장하며, 다시 로드해 PyTorch 원본과 출력 일치를 검사합니다. 입력 형식은 10 Hz에서 [1, 51, 시간]이며 [전처리 코드](research/compare.py)의 inputs 함수를 사용합니다. 실시간 서비스는 관절 기하 규칙을 실행합니다. 학습 모델을 기기에 자동 반영하는 기능은 개발 범위에 남아 있습니다.
-
-## 데이터와 출처
-
 **Licensing**　Apache-2.0 covers project code. CAUCAFall v5 and GMDCSA-24 v2.0 list CC BY 4.0. Refer to [individual media and model terms](media/SOURCES.md). Weights are downloaded separately.
 
-**ライセンス**　コードは Apache-2.0、CAUCAFall v5 と GMDCSA-24 v2.0 は CC BY 4.0 です。[映像とモデル別の条件](media/SOURCES.md) を確認してください。重みは別途取得します。
+## Documents
 
-프로젝트 코드는 [Apache-2.0](LICENSE)으로 제공합니다.
-
-- [CAUCAFall v5](https://data.mendeley.com/datasets/7w7fccy7ky/5)와 [GMDCSA-24 v2.0 보존 레코드](https://zenodo.org/records/12921216)는 CC BY 4.0입니다. 공개 데모의 클립 및 파생 자료에는 [원본별 이용 조건](media/SOURCES.md)이 적용됩니다.
-- 포즈 추출은 [rtmlib](https://github.com/Tau-J/rtmlib)의 Apache-2.0 소스와 OpenMMLab 체크포인트를 사용합니다. 모델 가중치 파일은 저장소에 포함하지 않습니다.
-- 큐브 궤적은 Apache-2.0인 [Mossland Physical Simulation Lab의 공개 MJCF](https://github.com/MosslandOpenDevs/physical-sim-lab/tree/7b06b7e6299fa8fba2923570ee2009a50210858b)를 MuJoCo 4.1.0에서 다시 실행해 얻었습니다. 사람 낙상 파일럿과 별도로 시각화합니다.
+- [Hardware and setup](docs/hardware.md)
+- [Media and model credits](media/SOURCES.md)
+- [Pilot results](outputs/GMDCSA24-PILOT.md)
+- [Dataset manifest](research/data-manifest.md)
+- [Pose experiments](research/experiment-v02.md)
+- [Monitoring workflows](research/product-flow-notes.md)
+- [Validation protocol](research/validation-protocol.md)

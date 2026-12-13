@@ -1,35 +1,12 @@
-# 구매부터 첫 관측까지
+# Hardware and setup
 
-## English
+[English](hardware.md) · [한국어](hardware.ko.md) · [日本語](hardware.ja.md)
 
 Start with [Browser AI](https://mosslandopendevs.github.io/mossland-edge-vision/browser.html) on a laptop. For 720p/30 input, check the C270 USB-A connector. Verify Tapo model and firmware support for RTSP before buying. Budget for storage, a 27 W supply and cooling for Pi 5. Jetson requires JetPack and storage. The current Python path uses CPU. Only Apple Silicon macOS with Python 3.12 and local MP4 was tested.
 
 Run the shared setup commands below. Allow camera access, open http://127.0.0.1:8765/ and stop with Ctrl+C. Replace 0 with a file or private RTSP stream. Keep credentials out of logs. For a headless board use `ssh -L 8765:127.0.0.1:8765 USER@BOARD`. Check wheel support and permissions if setup fails. Walk into the central rectangle and check the hip crossing event. Compare one and two channels via `/api/state`. Use recordings for falls. Synthetic review JSON needs separate event intervals and subject splits for training.
 
-## 日本語
-
-まずノート PC の内蔵カメラで試します。C270 は 720p/30 入力で USB-A が必要です。Tapo は機種とファームウェアの RTSP 対応を確認します。Pi 5 はストレージ、27 W 電源、冷却、Jetson は JetPack とストレージを用意します。Python 版は CPU 処理です。実測環境は Apple Silicon macOS、Python 3.12、ローカル MP4 です。
-
-下の共通コマンドを実行し、カメラを許可して http://127.0.0.1:8765/ を開きます。終了は Ctrl+C です。0 を動画や非公開 RTSP に変更できます。認証情報はログから削除します。画面のないボードでは `ssh -L 8765:127.0.0.1:8765 USER@BOARD` を使います。失敗時は wheel 対応と権限を確認します。中央の枠に歩いて入り、腰の通過イベントを確認します。`/api/state` で 1 系統と 2 系統を比較します。転倒は録画を使います。合成レビュー JSON を学習に使うには区間注釈と被験者分割が別途必要です。
-
-## 한국어
-
-[브라우저 체험](https://mosslandopendevs.github.io/mossland-edge-vision/)은 별도 장비 없이 실행됩니다. 직접 움직임을 측정하려면 먼저 노트북 내장 카메라를 사용하세요. 설치와 테스트는 컴퓨터 한 대에서 끝납니다.
-
-| 사용자 | 구매 후보 | 선택 기준 |
-|---|---|---|
-| 일반 사용자 | 기존 노트북과 내장 카메라 | 영상 파일이나 웹캠 한 대로 시작. 저장 공간과 카메라 권한 확인 |
-| 학생 | [Logitech C270](https://www.logitech.com/en-us/shop/p/c270-hd-webcam) + 책상용 거치대 | 720p 30 FPS 입력. USB-A 포트나 변환 어댑터 확인. 입력 FPS와 모델 처리량은 다릅니다 |
-| 실습실 | [TP-Link Tapo RTSP 지원 기종](https://www.tp-link.com/kr/support/faq/4465/) + 기존 공유기 | 구매 전에 정확한 모델과 펌웨어의 RTSP 지원을 확인. 유선 전원형부터 비교하세요 |
-| 임베디드 수업 | [Raspberry Pi 5 8GB](https://www.raspberrypi.com/products/raspberry-pi-5/) + 27 W 전원 + 쿨러 + microSD + USB 웹캠 | 64비트 Raspberry Pi OS에서 소형 장치 CPU 실험. ARM 패키지 설치 가능 여부를 먼저 검사 |
-| 연구실 | [Jetson Orin Nano Super Developer Kit](https://developer.nvidia.com/blog/nvidia-jetson-orin-nano-developer-kit-gets-a-super-boost/) + 저장장치 + USB 웹캠 | JetPack 환경에서 가속 백엔드를 연구할 때 선택. 현재 배포 코드는 CPU를 사용합니다 |
-
-검증한 구성은 Apple Silicon macOS, Python 3.12, 로컬 MP4와 ONNX Runtime CPU입니다. 위 실물 카메라와 ARM 보드에서는 설치와 처리량을 아직 측정하지 않았습니다. 구매 전 동일 아키텍처에서 패키지를 받을 수 있는지 확인하고, 장치 비용에 저장장치와 전원·냉각 비용을 포함하세요.
-
-## 설치
-
-1. [Git](https://git-scm.com/downloads)과 [uv](https://docs.astral.sh/uv/getting-started/installation/)를 설치하고 터미널을 새로 엽니다. Windows에서는 PowerShell, macOS와 Linux에서는 터미널을 사용합니다.
-2. 다음 명령을 한 줄씩 실행합니다. 첫 실행은 Python과 패키지, 모델을 다운로드하므로 인터넷이 필요합니다.
+[Git](https://git-scm.com/downloads) · [uv](https://docs.astral.sh/uv/getting-started/installation/)
 
 ```sh
 git clone https://github.com/MosslandOpenDevs/mossland-edge-vision.git
@@ -39,22 +16,11 @@ uv pip install rtmlib==0.0.16 onnxruntime==1.32.0
 uv run --no-project --python 3.12 --with rtmlib==0.0.16 --with onnxruntime==1.32.0 edge.py 0
 ```
 
-3. 운영체제에서 카메라 사용을 허용하고 [로컬 관제 화면](http://127.0.0.1:8765/)을 엽니다. 아래 명령은 저장소 폴더에서 실행합니다. macOS/Linux에서는 `.venv/bin/python`, Windows에서는 `.venv\Scripts\python.exe`를 사용합니다.
-4. 종료는 서버 터미널에서 Ctrl+C입니다. 메모리의 채널 상태와 이벤트가 사라집니다.
-
-## 입력별 실습
-
-- **녹화 파일**　본인이 사용 권한을 가진 짧은 MP4를 `example.mp4`로 준비해 `.venv/bin/python edge.py example.mp4`를 실행합니다. 페이지가 열리기 전에 영상이 끝났다면 브라우저를 열어 둔 채 서버를 다시 실행하세요. 얼굴 좌표 5개는 서비스 응답에서 0으로 처리합니다.
-- **USB**　카메라를 고정하고 전신이 보이도록 한 뒤 `.venv/bin/python edge.py 0`을 실행합니다. 연결 장치가 여러 대라면 `edge.py 0 1`처럼 인수를 추가합니다. 최대 4개 입력을 허용하며 채널마다 모델을 로드합니다.
-- **RTSP**　소유한 카메라 앱에서 로컬 카메라 계정을 만들고 같은 네트워크에서 `.venv/bin/python edge.py @`를 실행합니다. 숨김 프롬프트에 제조사 형식의 주소를 입력합니다. 예시는 `rtsp://USER:PASSWORD@HOST:554/stream2`입니다. 장치별 경로를 확인하고 연결 오류 로그는 자격증명을 가린 뒤 공유하세요. 포트 포워딩은 필요 없습니다.
-- **보드**　64비트 OS 또는 JetPack을 설치하고 위 설치 순서를 따릅니다. 패키지 설치가 실패하면 OS, Python 버전, CPU 아키텍처와 해당 패키지의 wheel 지원을 확인합니다. 화면 없는 장치는 PC에서 `ssh -L 8765:127.0.0.1:8765 USER@BOARD`로 접속한 뒤 보드에서 서버를 실행하고 PC의 로컬 관제 주소를 엽니다.
-
-## 첫 실험
-
-한 사람이 중앙 사각형 밖에서 안으로 천천히 이동합니다. 주황색 사각형은 가로 30–70%, 세로 25–85% 구간입니다. 골반 중심이 들어오면 구역 이벤트가 기록됩니다. 반복 실험은 사각형을 완전히 벗어난 뒤 진행합니다. 낙상은 허용된 녹화 영상으로만 시험하세요. 몸통 수평 후보는 관절 기하 규칙이며 사람의 실제 상태 판단에는 추가 확인이 필요합니다.
-
-연구 실습에서는 같은 파일로 1채널과 2채널의 평균 처리 FPS를 비교합니다. `curl http://127.0.0.1:8765/api/state`로 상태를 점검합니다. 녹화 파일은 원본 속도를 상한으로 재생합니다. 화면에 reconnecting이 보이면 다른 카메라 앱을 종료하고 입력 번호와 권한을 확인하세요. 영상이 끊기면 저해상도 스트림과 단일 채널부터 확인합니다. 각 채널에서 검출한 인물 수는 고유 방문자 수와 다릅니다.
-
-## 수업용 라벨 검토
-
-브라우저 데모에서 이벤트를 선택하고 라벨을 확정한 뒤 검수 기록을 내려받습니다. JSON의 synthetic, second, zone, label은 시나리오를 검토한 기록입니다. 실제 학습에는 별도로 대상자별 분리와 시작·종료 구간을 갖춘 매니페스트가 필요합니다. [학습 입력 형식](../README.md#학습-기준선-실행)을 참조하세요.
+- <https://mosslandopendevs.github.io/mossland-edge-vision/>
+- <https://www.logitech.com/en-us/shop/p/c270-hd-webcam>
+- <https://www.tp-link.com/kr/support/faq/4465/>
+- <https://www.raspberrypi.com/products/raspberry-pi-5/>
+- <https://developer.nvidia.com/blog/nvidia-jetson-orin-nano-developer-kit-gets-a-super-boost/>
+- <https://git-scm.com/downloads>
+- <https://docs.astral.sh/uv/getting-started/installation/>
+- <https://github.com/MosslandOpenDevs/mossland-edge-vision.git>

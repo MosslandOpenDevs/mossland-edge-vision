@@ -1,14 +1,6 @@
-# Demo media and model credits
+# Media and model credits
 
-## 한국어
-
-공개 영상은 960×540, 20 FPS 무음 H.264로 변환했고 2초 지점을 미리보기로 사용합니다. 베를린과 불꽃은 첫 8초입니다. 실내 앉기와 연출된 낙상은 안전 위반을 의미하지 않습니다. 아래 표의 원저자와 라이선스를 유지하세요. 코드와 모델의 조건은 별개이며 가중치는 포함하지 않습니다. 재현 명령은 아래와 같습니다. 객체는 640 입력, 점수 0.35, 클래스별 NMS 0.5를 사용합니다. 리플레이는 관절 5–16에서 1.5초 내 수평 8회 연속과 골반 10% 초과 하강을 확인합니다.
-
-## 日本語
-
-公開動画は無音 H.264、960×540、20 FPS に変換し、2 秒地点をプレビューに使います。ベルリンと炎は冒頭 8 秒です。室内の着座と演技による転倒は安全違反を意味しません。下表の著作者とライセンスを保持してください。コードと重みの条件は別で、重みは同梱しません。再現コマンドは下記にあります。物体検出は入力 640、スコア 0.35、クラス別 NMS 0.5 です。再生時は関節 5–16 で 1.5 秒以内に水平姿勢が 8 回続き、腰が画面高の 10% を超えて下がったか確認します。
-
-## English
+[English](SOURCES.md) · [한국어](SOURCES.ko.md) · [日本語](SOURCES.ja.md)
 
 We transcoded short excerpts to silent H.264 MP4 at 960 × 540 and 20 FPS. The JPEG previews use the two-second frame. Detection boxes, scores, and pose coordinates are derived separately. Original media retain their stated licenses. No affiliation or endorsement is implied.
 
@@ -43,3 +35,5 @@ python research/detect.py media/ppe.mp4 work/models/ppe.onnx work/ppe.json --cla
 python research/extract_pose.py media/fall.mp4 work/fall-full.json
 jq -c '[.frames|to_entries[]|[.key/20, (.value[5:]|map(map(. *10000|round/10000)))]]' work/fall-full.json > work/fall.json
 ```
+
+[sit.json · masked.json](../research/review.md) — GMDCSA-24 v2.0, CC BY 4.0.
