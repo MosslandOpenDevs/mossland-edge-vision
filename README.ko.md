@@ -789,4 +789,4 @@ work/pose-env/bin/python research/compare.py work/manifest.json --epochs 15 --ex
 
 ---
 
-작성 방식: **AI 보조 · 발행 전 사람 검토 예정** (2026년 12월 배지 및 실험 상태 안내) · [AI 생성 콘텐츠 표시 정책 v1.0](https://github.com/mossland/Disclosure-and-Materials/blob/main/disclosures/2026/2026-09-16_ai-content-labelling-policy.md)
+작성 방식: **AI 보조 · 사람 검토** (2026년 12월 배지 및 실험 상태 안내) · [AI 생성 콘텐츠 표시 정책 v1.0](https://github.com/mossland/Disclosure-and-Materials/blob/main/disclosures/2026/2026-09-16_ai-content-labelling-policy.md)
