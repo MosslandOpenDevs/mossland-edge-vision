@@ -1,5 +1,11 @@
 # Mossland Edge Vision
 
+<!-- opendevs-badges:start -->
+![Status: Experimental](https://img.shields.io/badge/Status-Experimental-64748b?style=flat)
+[![Website: mossland-edge-vision](https://img.shields.io/badge/Website-mossland--edge--vision-2563eb?style=flat)](https://mosslandopendevs.github.io/mossland-edge-vision/)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-64748b?style=flat)](https://github.com/MosslandOpenDevs/mossland-edge-vision/blob/main/LICENSE)
+<!-- opendevs-badges:end -->
+
 [English](README.md) · [한국어](README.ko.md) · [日本語](README.ja.md)
 
 ブラウザでモデルを比較し、4つの映像からイベントを確認できるオープンソースの研究ツールです。インストールせずに36本のサンプルを試せます。ホームの6本は2モデルの同時実行に対応しています。研究や実習にご利用ください。
@@ -722,3 +728,7 @@ work/pose-env/bin/python research/compare.py work/manifest.json --epochs 15 --ex
 - [姿勢推定の実験記録](research/experiment-v02.ja.md)
 - [監視と確認の流れ](research/product-flow-notes.ja.md)
 - [評価手順](research/validation-protocol.ja.md)
+
+---
+
+Authoring: **AI-assisted · human-reviewed** (the December 2026 header badges) · [AI-Generated Content Labelling Policy v1.0](https://github.com/mossland/Disclosure-and-Materials/blob/main/disclosures/2026/2026-09-16_ai-content-labelling-policy.md)

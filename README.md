@@ -1,6 +1,14 @@
 # Mossland Edge Vision
 
+<!-- opendevs-badges:start -->
+![Status: Experimental](https://img.shields.io/badge/Status-Experimental-64748b?style=flat)
+[![Website: mossland-edge-vision](https://img.shields.io/badge/Website-mossland--edge--vision-2563eb?style=flat)](https://mosslandopendevs.github.io/mossland-edge-vision/)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-64748b?style=flat)](https://github.com/MosslandOpenDevs/mossland-edge-vision/blob/main/LICENSE)
+<!-- opendevs-badges:end -->
+
 [English](README.md) · [한국어](README.ko.md) · [日本語](README.ja.md)
+
+> **Status: Experimental** — open-source research prototype, best-effort, and not currently listed in the [Mossland ecosystem registry](https://links.moss.land/ecosystem-registry.json), which follows [MIP-1](https://agora.moss.land/proposals/6a85129f8be190cf5d2ebcc1).
 
 Compare computer vision models in your browser, review events from four video sources and reproduce the research locally. Start with one of 36 bundled samples. The six scenes on the home page support paired inference. This is an experimental tool for research and teaching.
 
@@ -722,3 +730,7 @@ work/pose-env/bin/python research/compare.py work/manifest.json --epochs 15 --ex
 - [Pose experiments](research/experiment-v02.md)
 - [Monitoring workflows](research/product-flow-notes.md)
 - [Validation protocol](research/validation-protocol.md)
+
+---
+
+Authoring: **AI-assisted · human-reviewed** (the December 2026 badges and experimental status notice) · [AI-Generated Content Labelling Policy v1.0](https://github.com/mossland/Disclosure-and-Materials/blob/main/disclosures/2026/2026-09-16_ai-content-labelling-policy.md)
