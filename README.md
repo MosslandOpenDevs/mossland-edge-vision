@@ -8,7 +8,7 @@
 
 [English](README.md) · [한국어](README.ko.md) · [日本語](README.ja.md)
 
-> **Status: Experimental** — open-source research prototype, best-effort, and not currently listed as an official service in the [Mossland ecosystem registry](https://links.moss.land/ecosystem-registry.json) ([MIP-1](https://agora.moss.land/proposals/6a85129f8be190cf5d2ebcc1)).
+> **Status: Experimental** — open-source research prototype, best-effort, and not currently listed in the [Mossland ecosystem registry](https://links.moss.land/ecosystem-registry.json), which follows [MIP-1](https://agora.moss.land/proposals/6a85129f8be190cf5d2ebcc1).
 
 Compare computer vision models in your browser, review events from four video sources and reproduce the research locally. Start with one of 36 bundled samples. The six scenes on the home page support paired inference. This is an experimental tool for research and teaching.
 
@@ -730,3 +730,7 @@ work/pose-env/bin/python research/compare.py work/manifest.json --epochs 15 --ex
 - [Pose experiments](research/experiment-v02.md)
 - [Monitoring workflows](research/product-flow-notes.md)
 - [Validation protocol](research/validation-protocol.md)
+
+---
+
+Authoring: **AI-assisted · human review pending before publication** (the December 2026 badges and experimental status notice) · [AI-Generated Content Labelling Policy v1.0](https://github.com/mossland/Disclosure-and-Materials/blob/main/disclosures/2026/2026-09-16_ai-content-labelling-policy.md)

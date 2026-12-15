@@ -728,3 +728,7 @@ work/pose-env/bin/python research/compare.py work/manifest.json --epochs 15 --ex
 - [姿勢推定の実験記録](research/experiment-v02.ja.md)
 - [監視と確認の流れ](research/product-flow-notes.ja.md)
 - [評価手順](research/validation-protocol.ja.md)
+
+---
+
+Authoring: **AI-assisted · human review pending before publication** (the December 2026 header badges) · [AI-Generated Content Labelling Policy v1.0](https://github.com/mossland/Disclosure-and-Materials/blob/main/disclosures/2026/2026-09-16_ai-content-labelling-policy.md)

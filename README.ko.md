@@ -8,7 +8,7 @@
 
 [English](README.md) · [한국어](README.ko.md) · [日本語](README.ja.md)
 
-> **상태: 실험(Experimental)** — 오픈소스 연구 프로토타입이며 best-effort로 운영됩니다. 현재 [Mossland 생태계 레지스트리](https://links.moss.land/ecosystem-registry.json)([MIP-1](https://agora.moss.land/proposals/6a85129f8be190cf5d2ebcc1))에는 등재되어 있지 않습니다.
+> **상태: 실험(Experimental)** — 오픈소스 연구 프로토타입이며 best-effort로 운영됩니다. 현재 [MIP-1](https://agora.moss.land/proposals/6a85129f8be190cf5d2ebcc1)을 따르는 [Mossland 생태계 레지스트리](https://links.moss.land/ecosystem-registry.json)에는 등재되어 있지 않습니다.
 
 브라우저에서 두 모델을 비교하고 네 개 영상의 이벤트를 검토하는 오픈소스 연구 도구입니다. 설치 없이 샘플 36개를 둘러볼 수 있으며 첫 화면의 6개 장면에서는 두 모델을 직접 실행할 수 있습니다. 연구와 실습에 사용하세요.
 
@@ -786,3 +786,7 @@ work/pose-env/bin/python research/compare.py work/manifest.json --epochs 15 --ex
 - [포즈 실험 기록](research/experiment-v02.ko.md)
 - [관제 흐름](research/product-flow-notes.ko.md)
 - [검증 프로토콜](research/validation-protocol.ko.md)
+
+---
+
+작성 방식: **AI 보조 · 발행 전 사람 검토 예정** (2026년 12월 배지 및 실험 상태 안내) · [AI 생성 콘텐츠 표시 정책 v1.0](https://github.com/mossland/Disclosure-and-Materials/blob/main/disclosures/2026/2026-09-16_ai-content-labelling-policy.md)
