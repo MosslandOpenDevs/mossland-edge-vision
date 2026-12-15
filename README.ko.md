@@ -1,6 +1,14 @@
 # Mossland Edge Vision
 
+<!-- opendevs-badges:start -->
+![Status: Experimental](https://img.shields.io/badge/Status-Experimental-64748b?style=flat)
+[![Website: mossland-edge-vision](https://img.shields.io/badge/Website-mossland--edge--vision-2563eb?style=flat)](https://mosslandopendevs.github.io/mossland-edge-vision/)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-64748b?style=flat)](https://github.com/MosslandOpenDevs/mossland-edge-vision/blob/main/LICENSE)
+<!-- opendevs-badges:end -->
+
 [English](README.md) · [한국어](README.ko.md) · [日本語](README.ja.md)
+
+> **상태: 실험(Experimental)** — 오픈소스 연구 프로토타입이며 best-effort로 운영됩니다. 현재 [Mossland 생태계 레지스트리](https://links.moss.land/ecosystem-registry.json)([MIP-1](https://agora.moss.land/proposals/6a85129f8be190cf5d2ebcc1))에는 등재되어 있지 않습니다.
 
 브라우저에서 두 모델을 비교하고 네 개 영상의 이벤트를 검토하는 오픈소스 연구 도구입니다. 설치 없이 샘플 36개를 둘러볼 수 있으며 첫 화면의 6개 장면에서는 두 모델을 직접 실행할 수 있습니다. 연구와 실습에 사용하세요.
 

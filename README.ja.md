@@ -1,5 +1,11 @@
 # Mossland Edge Vision
 
+<!-- opendevs-badges:start -->
+![Status: Experimental](https://img.shields.io/badge/Status-Experimental-64748b?style=flat)
+[![Website: mossland-edge-vision](https://img.shields.io/badge/Website-mossland--edge--vision-2563eb?style=flat)](https://mosslandopendevs.github.io/mossland-edge-vision/)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-64748b?style=flat)](https://github.com/MosslandOpenDevs/mossland-edge-vision/blob/main/LICENSE)
+<!-- opendevs-badges:end -->
+
 [English](README.md) · [한국어](README.ko.md) · [日本語](README.ja.md)
 
 ブラウザでモデルを比較し、4つの映像からイベントを確認できるオープンソースの研究ツールです。インストールせずに36本のサンプルを試せます。ホームの6本は2モデルの同時実行に対応しています。研究や実習にご利用ください。
